@@ -7,7 +7,7 @@ if (!window.supabase || typeof window.supabase.createClient !== "function") {
   if (errorBox) errorBox.textContent = "Não foi possível carregar a conexão do Supabase. Verifique sua internet e atualize a página.";
   throw new Error("Biblioteca Supabase não carregada. Verifique a conexão com a internet.");
 }
-window supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+window.supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = (id) => document.getElementById(id);
 const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; })();
 let data = { students: [], directors: [], attendance: [], points: [], offerings: [] };
