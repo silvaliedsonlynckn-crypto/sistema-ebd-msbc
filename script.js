@@ -411,6 +411,49 @@ $("loginForm").addEventListener("submit", async event => {
   button.textContent = "Entrar";
   if (error) setLoginError(error.message);
 });
+$("resetPasswordForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const password = $("newPassword").value;
+  const confirmPassword = $("confirmPassword").value;
+  const errorBox = $("resetPasswordError");
+
+  errorBox.textContent = "";
+
+  if (password.length < 6) {
+    errorBox.textContent = "A senha precisa ter pelo menos 6 caracteres.";
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    errorBox.textContent = "As senhas não são iguais.";
+    return;
+  }
+
+  const button = $("resetPasswordButton");
+  button.disabled = true;
+  button.textContent = "Salvando...";
+
+  const { error } = await supabase.auth.updateUser({
+    password: password
+  });
+
+  button.disabled = false;
+  button.textContent = "Salvar nova senha";
+
+  if (error) {
+    errorBox.textContent = error.message;
+    return;
+  }
+
+  await supabase.auth.signOut();
+
+  $("resetPasswordForm").classList.add("hidden");
+  $("loginForm").classList.remove("hidden");
+  setLoginError("Senha alterada com sucesso! Entre com sua nova senha.");
+  $("newPassword").value = "";
+  $("confirmPassword").value = "";
+});
 $("logoutBtn").addEventListener("click", () => supabase.auth.signOut());
 supabase.auth.onAuthStateChange((event, session) => {
   if (event === "PASSWORD_RECOVERY") {
