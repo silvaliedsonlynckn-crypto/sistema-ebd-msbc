@@ -412,7 +412,13 @@ $("loginForm").addEventListener("submit", async event => {
   if (error) setLoginError(error.message);
 });
 $("logoutBtn").addEventListener("click", () => supabase.auth.signOut());
-supabase.auth.onAuthStateChange((_event, session) => {
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    $("loginForm").classList.add("hidden");
+    $("resetPasswordForm").classList.remove("hidden");
+    return;
+  }
+
   setTimeout(() => handleAuthSession(session), 0);
 });
 
