@@ -380,6 +380,33 @@ $("loginForm").addEventListener("submit", async event => {
     email: $("loginEmail").value.trim(),
     password: $("loginPassword").value
   });
+  $("forgotPasswordBtn").addEventListener("click", async () => {
+  const email = $("loginEmail").value.trim();
+
+  if (!email) {
+    setLoginError("Digite seu e-mail antes de solicitar a recuperação.");
+    return;
+  }
+
+  setLoginError("");
+
+  const button = $("forgotPasswordBtn");
+  button.disabled = true;
+  button.textContent = "Enviando...";
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+
+  button.disabled = false;
+  button.textContent = "Esqueci minha senha";
+
+  if (error) {
+    setLoginError(error.message);
+  } else {
+    setLoginError("Enviamos um link para seu e-mail. Abra-o para cadastrar uma nova senha.");
+  }
+});
   button.disabled = false;
   button.textContent = "Entrar";
   if (error) setLoginError(error.message);
