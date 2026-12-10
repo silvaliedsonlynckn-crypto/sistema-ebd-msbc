@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,29 +10,80 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <section id="loginScreen" class="login-screen"><form id="loginForm" class="login-card"><div class="login-brand"><div class="brand-mark">E</div><div><strong>EBD <span>MSBC</span></strong><small>Gestão da Escola Bíblica</small></div></div><p class="eyebrow gold-text">ACESSO RESTRITO</p><h1>Entrar no sistema</h1><p class="muted">Use seu e-mail e senha cadastrados pela administração.</p><label>E-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com"></label><label>Senha<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><button class="btn btn-gold" type="submit" id="loginButton">Entrar</button><p id="loginError" class="login-error" role="alert"></p></form><form id="resetPasswordForm" class="login-card hidden">
-  <h2>Redefinir senha</h2>
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">E</div>
+        <div>
+          <strong>EBD <span>MSBC</span></strong>
+          <small>Gestão da Escola Bíblica</small>
+        </div>
+      </div>
 
-  <label>Nova senha
-    <input id="newPassword" type="password" minlength="6" required placeholder="Digite sua nova senha">
-  </label>
+      <p class="eyebrow gold-text">ACESSO RESTRITO</p>
+      <h1>Entrar no sistema</h1>
+      <p class="muted">Use seu e-mail e senha cadastrados pela administração.</p>
 
-  <label>Confirmar nova senha
-    <input id="confirmPassword" type="password" minlength="6" required placeholder="Repita sua nova senha">
-  </label>
+      <label>
+        E-mail
+        <input id="loginEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com">
+      </label>
 
-  <button class="btn btn-gold" type="submit" id="resetPasswordButton">Salvar nova senha</button>
+      <label>
+        Senha
+        <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha">
+      </label>
 
-  <p id="resetPasswordError" class="login-error" role="alert"></p>
-</form> </section>
-   <button type="button" class="btn btn-outline" id="forgotPasswordBtn">Esqueci minha senha</button>
+      <button class="btn btn-gold" type="submit" id="loginButton">Entrar</button>
+
+      <button type="button" class="btn btn-outline" id="forgotPasswordBtn">
+        Esqueci minha senha
+      </button>
+
+      <p id="loginError" class="login-error" role="alert"></p>
+    </form>
+
+    <form id="resetPasswordForm" class="login-card hidden">
+      <div class="login-brand">
+        <div class="brand-mark">E</div>
+        <div>
+          <strong>EBD <span>MSBC</span></strong>
+          <small>Gestão da Escola Bíblica</small>
+        </div>
+      </div>
+
+      <h2>Redefinir senha</h2>
+
+      <label>
+        Nova senha
+        <input id="newPassword" type="password" minlength="6" required placeholder="Digite sua nova senha">
+      </label>
+
+      <label>
+        Confirmar nova senha
+        <input id="confirmPassword" type="password" minlength="6" required placeholder="Repita sua nova senha">
+      </label>
+
+      <button class="btn btn-gold" type="submit" id="resetPasswordButton">
+        Salvar nova senha
+      </button>
+
+      <p id="resetPasswordError" class="login-error" role="alert"></p>
+    </form>
+  </section>
+
   <div class="app-shell hidden" id="appShell">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
         <div class="brand-mark">E</div>
-        <div><strong>EBD <span>MSBC</span></strong><small>Gestão da Escola Bíblica</small></div>
+        <div>
+          <strong>EBD <span>MSBC</span></strong>
+          <small>Gestão da Escola Bíblica</small>
+        </div>
       </div>
+
       <div class="side-label">MENU PRINCIPAL</div>
+
       <nav class="navigation" aria-label="Menu principal">
         <button class="nav-link active" data-page="dashboard"><span>▦</span>Painel</button>
         <button class="nav-link" data-page="classes"><span>▤</span>Classes</button>
@@ -42,8 +94,15 @@
         <button class="nav-link" data-page="offerings"><span>＄</span>Ofertas e materiais</button>
         <button class="nav-link" data-page="reports"><span>▥</span>Relatórios</button>
       </nav>
+
       <div class="sidebar-bottom">
-        <div class="sidebar-note"><span class="gold-dot"></span><div><b>Organização com propósito</b><small>Uma gestão melhor para servir melhor.</small></div></div>
+        <div class="sidebar-note">
+          <span class="gold-dot"></span>
+          <div>
+            <b>Organização com propósito</b>
+            <small>Uma gestão melhor para servir melhor.</small>
+          </div>
+        </div>
         <small class="version">EBD MSBC· versão inicial</small>
       </div>
     </aside>
@@ -51,92 +110,452 @@
     <main class="main-area">
       <header class="topbar">
         <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
-        <div><span class="eyebrow">ADMINISTRAÇÃO</span><h1 id="pageTitle">Painel</h1></div>
-        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><div class="user-chip"><span id="userDisplay">Usuário</span><small id="roleDisplay"></small></div><button class="btn btn-outline btn-small" id="logoutBtn" type="button">Sair</button><div class="avatar">E</div></div>
+
+        <div>
+          <span class="eyebrow">ADMINISTRAÇÃO</span>
+          <h1 id="pageTitle">Painel</h1>
+        </div>
+
+        <div class="topbar-right">
+          <span class="today-label" id="todayLabel"></span>
+          <div class="user-chip">
+            <span id="userDisplay">Usuário</span>
+            <small id="roleDisplay"></small>
+          </div>
+          <button class="btn btn-outline btn-small" id="logoutBtn" type="button">Sair</button>
+          <div class="avatar">E</div>
+        </div>
       </header>
 
       <div class="content">
         <section class="page active" id="page-dashboard">
-          <div class="welcome-row"><div><p class="eyebrow gold-text">VISÃO GERAL</p><h2>Bem-vindo ao EBD Manager</h2><p class="muted">Acompanhe os principais indicadores da Escola Bíblica Dominical.</p></div><button class="btn btn-gold" data-go="attendance">＋ Registrar domingo</button></div>
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow gold-text">VISÃO GERAL</p>
+              <h2>Bem-vindo ao EBD Manager</h2>
+              <p class="muted">Acompanhe os principais indicadores da Escola Bíblica Dominical.</p>
+            </div>
+            <button class="btn btn-gold" data-go="attendance">＋ Registrar domingo</button>
+          </div>
+
           <div class="stats-grid">
-            <article class="stat-card"><div class="stat-icon">♙</div><span>Alunos ativos</span><strong id="statStudents">0</strong><small>Matriculados atualmente</small></article>
-            <article class="stat-card"><div class="stat-icon">✓</div><span>Presenças no último registro</span><strong id="statAttendance">—</strong><small id="statAttendanceSub">Nenhum domingo registrado</small></article>
-            <article class="stat-card"><div class="stat-icon">＄</div><span>Ofertas registradas</span><strong id="statOfferings">R$ 0,00</strong><small>Acumulado no sistema</small></article>
-            <article class="stat-card"><div class="stat-icon">▤</div><span>Classes</span><strong id="statClasses">5</strong><small>Classes da EBD</small></article>
+            <article class="stat-card">
+              <div class="stat-icon">♙</div>
+              <span>Alunos ativos</span>
+              <strong id="statStudents">0</strong>
+              <small>Matriculados atualmente</small>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon">✓</div>
+              <span>Presenças no último registro</span>
+              <strong id="statAttendance">—</strong>
+              <small id="statAttendanceSub">Nenhum domingo registrado</small>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon">＄</div>
+              <span>Ofertas registradas</span>
+              <strong id="statOfferings">R$ 0,00</strong>
+              <small>Acumulado no sistema</small>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon">▤</div>
+              <span>Classes</span>
+              <strong id="statClasses">5</strong>
+              <small>Classes da EBD</small>
+            </article>
           </div>
+
           <div class="dashboard-grid">
-            <article class="panel"><div class="panel-heading"><div><h3>Alunos por classe</h3><p class="muted">Distribuição dos alunos ativos</p></div></div><div id="classOverview" class="class-overview"></div></article>
-            <article class="panel"><div class="panel-heading"><div><h3>Acesso rápido</h3><p class="muted">Atalhos para tarefas frequentes</p></div></div><div class="quick-actions"><button data-go="students"><b>＋</b><span><strong>Cadastrar aluno</strong><small>Adicionar uma matrícula</small></span><i>→</i></button><button data-go="attendance"><b>✓</b><span><strong>Registrar presença</strong><small>Fazer chamada do domingo</small></span><i>→</i></button><button data-go="points"><b>★</b><span><strong>Lançar pontuação</strong><small>Adicionar pontos individuais</small></span><i>→</i></button><button data-go="reports"><b>▥</b><span><strong>Ver relatórios</strong><small>Consultar resultados e histórico</small></span><i>→</i></button></div></article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Alunos por classe</h3>
+                  <p class="muted">Distribuição dos alunos ativos</p>
+                </div>
+              </div>
+              <div id="classOverview" class="class-overview"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Acesso rápido</h3>
+                  <p class="muted">Atalhos para tarefas frequentes</p>
+                </div>
+              </div>
+
+              <div class="quick-actions">
+                <button data-go="students">
+                  <b>＋</b>
+                  <span><strong>Cadastrar aluno</strong><small>Adicionar uma matrícula</small></span>
+                  <i>→</i>
+                </button>
+                <button data-go="attendance">
+                  <b>✓</b>
+                  <span><strong>Registrar presença</strong><small>Fazer chamada do domingo</small></span>
+                  <i>→</i>
+                </button>
+                <button data-go="points">
+                  <b>★</b>
+                  <span><strong>Lançar pontuação</strong><small>Adicionar pontos individuais</small></span>
+                  <i>→</i>
+                </button>
+                <button data-go="reports">
+                  <b>▥</b>
+                  <span><strong>Ver relatórios</strong><small>Consultar resultados e histórico</small></span>
+                  <i>→</i>
+                </button>
+              </div>
+            </article>
           </div>
-          <article class="panel recent-panel"><div class="panel-heading"><div><h3>Últimos registros</h3><p class="muted">Atividades recentes da EBD</p></div></div><div id="recentActivity" class="empty-state">Ainda não há registros. Comece cadastrando alunos ou registrando um domingo.</div></article>
+
+          <article class="panel recent-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Últimos registros</h3>
+                <p class="muted">Atividades recentes da EBD</p>
+              </div>
+            </div>
+            <div id="recentActivity" class="empty-state">
+              Ainda não há registros. Comece cadastrando alunos ou registrando um domingo.
+            </div>
+          </article>
         </section>
 
         <section class="page" id="page-classes">
-          <div class="page-intro"><div><p class="eyebrow gold-text">ESTRUTURA</p><h2>Gerenciamento de classes</h2><p class="muted">As cinco classes padrão já estão cadastradas.</p></div></div>
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow gold-text">ESTRUTURA</p>
+              <h2>Gerenciamento de classes</h2>
+              <p class="muted">As cinco classes padrão já estão cadastradas.</p>
+            </div>
+          </div>
           <div id="classesGrid" class="classes-grid"></div>
         </section>
 
         <section class="page" id="page-students">
-          <div class="page-intro"><div><p class="eyebrow gold-text">CADASTRO</p><h2>Alunos</h2><p class="muted">Cadastre, pesquise e atualize as matrículas.</p></div><button class="btn btn-gold" id="newStudentBtn">＋ Novo aluno</button></div>
-          <div class="toolbar"><input id="studentSearch" class="search-input" placeholder="Pesquisar por nome ou telefone..."><select id="studentClassFilter"><option value="">Todas as classes</option></select><select id="studentStatusFilter"><option value="Ativo">Ativos</option><option value="Inativo">Inativos</option><option value="Todos">Todos</option></select></div>
-          <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Aluno</th><th>Nascimento</th><th>Telefone</th><th>Classe atual</th><th>Cadastro</th><th>Status</th><th>Ações</th></tr></thead><tbody id="studentsTable"></tbody></table></div><div id="studentsEmpty" class="empty-state hidden">Nenhum aluno encontrado.</div></div>
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow gold-text">CADASTRO</p>
+              <h2>Alunos</h2>
+              <p class="muted">Cadastre, pesquise e atualize as matrículas.</p>
+            </div>
+            <button class="btn btn-gold" id="newStudentBtn">＋ Novo aluno</button>
+          </div>
+
+          <div class="toolbar">
+            <input id="studentSearch" class="search-input" placeholder="Pesquisar por nome ou telefone...">
+            <select id="studentClassFilter"><option value="">Todas as classes</option></select>
+            <select id="studentStatusFilter">
+              <option value="Ativo">Ativos</option>
+              <option value="Inativo">Inativos</option>
+              <option value="Todos">Todos</option>
+            </select>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Aluno</th><th>Nascimento</th><th>Telefone</th><th>Classe atual</th><th>Cadastro</th><th>Status</th><th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTable"></tbody>
+              </table>
+            </div>
+            <div id="studentsEmpty" class="empty-state hidden">Nenhum aluno encontrado.</div>
+          </div>
         </section>
 
         <section class="page" id="page-directors">
-          <div class="page-intro"><div><p class="eyebrow gold-text">LIDERANÇA</p><h2>Diretoria EBD</h2><p class="muted">Cadastre e acompanhe os integrantes da diretoria.</p></div><button class="btn btn-gold" id="newDirectorBtn">＋ Novo integrante</button></div>
-          <div class="toolbar"><input id="directorSearch" class="search-input" placeholder="Pesquisar por nome, cargo ou telefone..."><select id="directorStatusFilter"><option value="Ativo">Ativos</option><option value="Inativo">Inativos</option><option value="Todos">Todos</option></select></div>
-          <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Cargo</th><th>Telefone</th><th>Cadastro</th><th>Status</th><th>Ações</th></tr></thead><tbody id="directorsTable"></tbody></table></div><div id="directorsEmpty" class="empty-state hidden">Nenhum integrante encontrado.</div></div>
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow gold-text">LIDERANÇA</p>
+              <h2>Diretoria EBD</h2>
+              <p class="muted">Cadastre e acompanhe os integrantes da diretoria.</p>
+            </div>
+            <button class="btn btn-gold" id="newDirectorBtn">＋ Novo integrante</button>
+          </div>
+
+          <div class="toolbar">
+            <input id="directorSearch" class="search-input" placeholder="Pesquisar por nome, cargo ou telefone...">
+            <select id="directorStatusFilter">
+              <option value="Ativo">Ativos</option>
+              <option value="Inativo">Inativos</option>
+              <option value="Todos">Todos</option>
+            </select>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nome</th><th>Cargo</th><th>Telefone</th><th>Cadastro</th><th>Status</th><th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="directorsTable"></tbody>
+              </table>
+            </div>
+            <div id="directorsEmpty" class="empty-state hidden">Nenhum integrante encontrado.</div>
+          </div>
         </section>
 
         <section class="page" id="page-attendance">
-          <div class="page-intro"><div><p class="eyebrow gold-text">DOMINGO</p><h2>Registro de presenças</h2><p class="muted">Faça a chamada por classe e salve o registro do domingo.</p></div></div>
-          <div class="panel form-panel"><div class="form-grid"><label>Data do domingo<input type="date" id="attendanceDate"></label><label>Classe<select id="attendanceClass"></select></label></div><div class="attendance-toolbar"><div><b id="attendanceClassTitle">Alunos da classe</b><p class="muted" id="attendanceCount">Marque quem esteve presente.</p></div><button class="btn btn-outline btn-small" id="markAllBtn">Marcar todos</button></div><div id="attendanceRoster" class="roster"></div><div class="form-actions"><button class="btn btn-gold" id="saveAttendanceBtn">Salvar chamada</button></div></div>
-          <article class="panel"><div class="panel-heading"><div><h3>Histórico de chamadas</h3><p class="muted">Registros anteriores por classe e data.</p></div></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Classe</th><th>Presentes</th><th>Ausentes</th><th>Total</th></tr></thead><tbody id="attendanceHistory"></tbody></table></div><div id="attendanceHistoryEmpty" class="empty-state">Nenhuma chamada registrada.</div></article>
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow gold-text">DOMINGO</p>
+              <h2>Registro de presenças</h2>
+              <p class="muted">Faça a chamada por classe e salve o registro do domingo.</p>
+            </div>
+          </div>
+
+          <div class="panel form-panel">
+            <div class="form-grid">
+              <label>Data do domingo<input type="date" id="attendanceDate"></label>
+              <label>Classe<select id="attendanceClass"></select></label>
+            </div>
+
+            <div class="attendance-toolbar">
+              <div>
+                <b id="attendanceClassTitle">Alunos da classe</b>
+                <p class="muted" id="attendanceCount">Marque quem esteve presente.</p>
+              </div>
+              <button class="btn btn-outline btn-small" id="markAllBtn">Marcar todos</button>
+            </div>
+
+            <div id="attendanceRoster" class="roster"></div>
+
+            <div class="form-actions">
+              <button class="btn btn-gold" id="saveAttendanceBtn">Salvar chamada</button>
+            </div>
+          </div>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Histórico de chamadas</h3>
+                <p class="muted">Registros anteriores por classe e data.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Data</th><th>Classe</th><th>Presentes</th><th>Ausentes</th><th>Total</th></tr>
+                </thead>
+                <tbody id="attendanceHistory"></tbody>
+              </table>
+            </div>
+            <div id="attendanceHistoryEmpty" class="empty-state">Nenhuma chamada registrada.</div>
+          </article>
         </section>
 
         <section class="page" id="page-points">
-          <div class="page-intro"><div><p class="eyebrow gold-text">RECONHECIMENTO</p><h2>Pontuação individual</h2><p class="muted">Os pontos são atribuídos individualmente a cada aluno.</p></div></div>
-          <div class="panel form-panel" id="pointsEntryPanel"><div class="form-grid"><label>Aluno<select id="pointsStudent"></select></label><label>Quantidade de pontos<input type="number" id="pointsAmount" min="1" step="1" placeholder="Ex.: 10"></label><label class="full-field">Motivo<input type="text" id="pointsReason" placeholder="Ex.: participação, leitura bíblica..."></label><label>Data<input type="date" id="pointsDate"></label></div><div class="form-actions"><button class="btn btn-gold" id="savePointsBtn">＋ Lançar pontos</button></div></div>
-          <article class="panel"><div class="panel-heading"><div><h3>Histórico de pontuação</h3><p class="muted">Pontuação acumulada por aluno.</p></div><input id="pointsSearch" class="search-input compact-search" placeholder="Pesquisar aluno..."></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Aluno</th><th>Classe no lançamento</th><th>Motivo</th><th>Pontos</th></tr></thead><tbody id="pointsHistory"></tbody></table></div><div id="pointsEmpty" class="empty-state">Nenhum ponto lançado.</div></article>
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow gold-text">RECONHECIMENTO</p>
+              <h2>Pontuação individual</h2>
+              <p class="muted">Os pontos são atribuídos individualmente a cada aluno.</p>
+            </div>
+          </div>
+
+          <div class="panel form-panel" id="pointsEntryPanel">
+            <div class="form-grid">
+              <label>Aluno<select id="pointsStudent"></select></label>
+              <label>Quantidade de pontos<input type="number" id="pointsAmount" min="1" step="1" placeholder="Ex.: 10"></label>
+              <label class="full-field">Motivo<input type="text" id="pointsReason" placeholder="Ex.: participação, leitura bíblica..."></label>
+              <label>Data<input type="date" id="pointsDate"></label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-gold" id="savePointsBtn">＋ Lançar pontos</button>
+            </div>
+          </div>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Histórico de pontuação</h3>
+                <p class="muted">Pontuação acumulada por aluno.</p>
+              </div>
+              <input id="pointsSearch" class="search-input compact-search" placeholder="Pesquisar aluno...">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Data</th><th>Aluno</th><th>Classe no lançamento</th><th>Motivo</th><th>Pontos</th></tr>
+                </thead>
+                <tbody id="pointsHistory"></tbody>
+              </table>
+            </div>
+            <div id="pointsEmpty" class="empty-state">Nenhum ponto lançado.</div>
+          </article>
         </section>
 
         <section class="page" id="page-offerings">
-          <div class="page-intro"><div><p class="eyebrow gold-text">CONTRIBUIÇÕES</p><h2>Ofertas e materiais</h2><p class="muted">Registre ofertas, Bíblias e revistas trazidas por cada classe.</p></div></div>
-          <div class="panel form-panel" id="offeringsEntryPanel"><div class="form-grid"><label>Data do domingo<input type="date" id="offeringDate"></label><label>Classe<select id="offeringClass"></select></label><label>Valor da oferta (R$)<input type="number" id="offeringAmount" min="0" step="0.01" placeholder="0,00"></label><label>Quantidade de Bíblias<input type="number" id="offeringBibles" min="0" step="1" value="0"></label><label>Quantidade de revistas<input type="number" id="offeringMagazines" min="0" step="1" value="0"></label></div><div class="form-actions"><button class="btn btn-gold" id="saveOfferingBtn">Salvar registro</button></div></div>
-          <article class="panel"><div class="panel-heading"><div><h3>Histórico de ofertas e materiais</h3><p class="muted">Registros por domingo e classe.</p></div></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Classe</th><th>Oferta</th><th>Bíblias</th><th>Revistas</th></tr></thead><tbody id="offeringsHistory"></tbody></table></div><div id="offeringsEmpty" class="empty-state">Nenhum registro realizado.</div></article>
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow gold-text">CONTRIBUIÇÕES</p>
+              <h2>Ofertas e materiais</h2>
+              <p class="muted">Registre ofertas, Bíblias e revistas trazidas por cada classe.</p>
+            </div>
+          </div>
+
+          <div class="panel form-panel" id="offeringsEntryPanel">
+            <div class="form-grid">
+              <label>Data do domingo<input type="date" id="offeringDate"></label>
+              <label>Classe<select id="offeringClass"></select></label>
+              <label>Valor da oferta (R$)<input type="number" id="offeringAmount" min="0" step="0.01" placeholder="0,00"></label>
+              <label>Quantidade de Bíblias<input type="number" id="offeringBibles" min="0" step="1" value="0"></label>
+              <label>Quantidade de revistas<input type="number" id="offeringMagazines" min="0" step="1" value="0"></label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-gold" id="saveOfferingBtn">Salvar registro</button>
+            </div>
+          </div>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Histórico de ofertas e materiais</h3>
+                <p class="muted">Registros por domingo e classe.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Data</th><th>Classe</th><th>Oferta</th><th>Bíblias</th><th>Revistas</th></tr>
+                </thead>
+                <tbody id="offeringsHistory"></tbody>
+              </table>
+            </div>
+            <div id="offeringsEmpty" class="empty-state">Nenhum registro realizado.</div>
+          </article>
         </section>
 
         <section class="page" id="page-reports">
-          <div class="page-intro"><div><p class="eyebrow gold-text">ACOMPANHAMENTO</p><h2>Relatórios</h2><p class="muted">Consulte os dados gerais, por classe e por período.</p></div><button class="btn btn-outline" id="printReportBtn">Imprimir relatório</button></div>
-          <div class="panel form-panel"><div class="form-grid"><label>Data inicial<input type="date" id="reportStart"></label><label>Data final<input type="date" id="reportEnd"></label><label>Classe<select id="reportClass"><option value="">Todas as classes</option></select></label></div><div class="form-actions"><button class="btn btn-gold" id="generateReportBtn">Gerar relatório</button></div></div>
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow gold-text">ACOMPANHAMENTO</p>
+              <h2>Relatórios</h2>
+              <p class="muted">Consulte os dados gerais, por classe e por período.</p>
+            </div>
+            <button class="btn btn-outline" id="printReportBtn">Imprimir relatório</button>
+          </div>
+
+          <div class="panel form-panel">
+            <div class="form-grid">
+              <label>Data inicial<input type="date" id="reportStart"></label>
+              <label>Data final<input type="date" id="reportEnd"></label>
+              <label>Classe<select id="reportClass"><option value="">Todas as classes</option></select></label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-gold" id="generateReportBtn">Gerar relatório</button>
+            </div>
+          </div>
+
           <div id="reportOutput">
             <div class="report-summary" id="reportSummary"></div>
-            <article class="panel"><div class="panel-heading"><div><h3>Resumo por classe</h3><p class="muted">Alunos ativos, presenças, ofertas e materiais.</p></div></div><div class="table-wrap"><table><thead><tr><th>Classe</th><th>Alunos ativos</th><th>Presenças</th><th>Ofertas</th><th>Bíblias</th><th>Revistas</th></tr></thead><tbody id="reportTable"></tbody></table></div></article>
-            <article class="panel"><div class="panel-heading"><div><h3>Fechamento por domingo</h3><p class="muted">Totais gerais no período selecionado.</p></div></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Alunos matriculados</th><th>Presenças</th><th>Ausências</th><th>Ofertas</th><th>Bíblias</th><th>Revistas</th></tr></thead><tbody id="sundayReportTable"></tbody></table></div></article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Resumo por classe</h3>
+                  <p class="muted">Alunos ativos, presenças, ofertas e materiais.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Classe</th><th>Alunos ativos</th><th>Presenças</th><th>Ofertas</th><th>Bíblias</th><th>Revistas</th></tr>
+                  </thead>
+                  <tbody id="reportTable"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Fechamento por domingo</h3>
+                  <p class="muted">Totais gerais no período selecionado.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Data</th><th>Alunos matriculados</th><th>Presenças</th><th>Ausências</th><th>Ofertas</th><th>Bíblias</th><th>Revistas</th></tr>
+                  </thead>
+                  <tbody id="sundayReportTable"></tbody>
+                </table>
+              </div>
+            </article>
           </div>
         </section>
       </div>
+
       <footer class="footer">EBD MSBC <span>•</span> Organização, cuidado e serviço</footer>
     </main>
   </div>
 
   <dialog id="studentDialog" class="modal">
     <form id="studentForm" method="dialog">
-      <div class="modal-heading"><div><p class="eyebrow gold-text">MATRÍCULA</p><h2 id="studentDialogTitle">Novo aluno</h2></div><button type="button" class="icon-button" id="closeStudentDialog" aria-label="Fechar">×</button></div>
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow gold-text">MATRÍCULA</p>
+          <h2 id="studentDialogTitle">Novo aluno</h2>
+        </div>
+        <button type="button" class="icon-button" id="closeStudentDialog" aria-label="Fechar">×</button>
+      </div>
+
       <input type="hidden" id="studentId">
-      <div class="form-grid"><label class="full-field">Nome completo<input id="studentName" required maxlength="120" placeholder="Nome do aluno"></label><label>Data de nascimento<input id="studentBirth" type="date" required></label><label>Telefone<input id="studentPhone" type="tel" placeholder="(00) 00000-0000"></label><label>Classe<select id="studentClass" required></select></label><label>Status<select id="studentStatus"><option>Ativo</option><option>Inativo</option></select></label></div>
-      <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelStudentBtn">Cancelar</button><button type="submit" class="btn btn-gold">Salvar aluno</button></div>
+
+      <div class="form-grid">
+        <label class="full-field">Nome completo<input id="studentName" required maxlength="120" placeholder="Nome do aluno"></label>
+        <label>Data de nascimento<input id="studentBirth" type="date" required></label>
+        <label>Telefone<input id="studentPhone" type="tel" placeholder="(00) 00000-0000"></label>
+        <label>Classe<select id="studentClass" required></select></label>
+        <label>Status<select id="studentStatus"><option>Ativo</option><option>Inativo</option></select></label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="cancelStudentBtn">Cancelar</button>
+        <button type="submit" class="btn btn-gold">Salvar aluno</button>
+      </div>
     </form>
   </dialog>
+
   <dialog id="directorDialog" class="modal">
     <form id="directorForm" method="dialog">
-      <div class="modal-heading"><div><p class="eyebrow gold-text">DIRETORIA</p><h2 id="directorDialogTitle">Novo integrante</h2></div><button type="button" class="icon-button" id="closeDirectorDialog" aria-label="Fechar">×</button></div>
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow gold-text">DIRETORIA</p>
+          <h2 id="directorDialogTitle">Novo integrante</h2>
+        </div>
+        <button type="button" class="icon-button" id="closeDirectorDialog" aria-label="Fechar">×</button>
+      </div>
+
       <input type="hidden" id="directorId">
-      <div class="form-grid"><label class="full-field">Nome completo<input id="directorName" required maxlength="120" placeholder="Nome do integrante"></label><label>Cargo<input id="directorRole" required maxlength="100" placeholder="Ex.: Superintendente"></label><label>Telefone<input id="directorPhone" type="tel" placeholder="(00) 00000-0000"></label><label>Status<select id="directorStatus"><option>Ativo</option><option>Inativo</option></select></label></div>
-      <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelDirectorBtn">Cancelar</button><button type="submit" class="btn btn-gold">Salvar integrante</button></div>
+
+      <div class="form-grid">
+        <label class="full-field">Nome completo<input id="directorName" required maxlength="120" placeholder="Nome do integrante"></label>
+        <label>Cargo<input id="directorRole" required maxlength="100" placeholder="Ex.: Superintendente"></label>
+        <label>Telefone<input id="directorPhone" type="tel" placeholder="(00) 00000-0000"></label>
+        <label>Status<select id="directorStatus"><option>Ativo</option><option>Inativo</option></select></label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="cancelDirectorBtn">Cancelar</button>
+        <button type="submit" class="btn btn-gold">Salvar integrante</button>
+      </div>
     </form>
   </dialog>
+
   <div id="toast" class="toast" role="status"></div>
+
   <script src="./script.js"></script>
 </body>
 </html>
