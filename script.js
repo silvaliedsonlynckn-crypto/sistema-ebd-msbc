@@ -382,7 +382,7 @@ $("loginForm").addEventListener("submit", async event => {
   });
   button.disabled = false;
   button.textContent = "Entrar";
-  if (error) setLoginError("Não foi possível entrar. Confira seu e-mail e senha ou procure a administração.");
+  if (error) setLoginError(error.message);
 });
 $("logoutBtn").addEventListener("click", () => supabase.auth.signOut());
 supabase.auth.onAuthStateChange((_event, session) => {
