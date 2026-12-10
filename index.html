@@ -9,7 +9,21 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <section id="loginScreen" class="login-screen"><form id="loginForm" class="login-card"><div class="login-brand"><div class="brand-mark">E</div><div><strong>EBD <span>MSBC</span></strong><small>Gestão da Escola Bíblica</small></div></div><p class="eyebrow gold-text">ACESSO RESTRITO</p><h1>Entrar no sistema</h1><p class="muted">Use seu e-mail e senha cadastrados pela administração.</p><label>E-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com"></label><label>Senha<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><button class="btn btn-gold" type="submit" id="loginButton">Entrar</button><p id="loginError" class="login-error" role="alert"></p></form></section>
+  <section id="loginScreen" class="login-screen"><form id="loginForm" class="login-card"><div class="login-brand"><div class="brand-mark">E</div><div><strong>EBD <span>MSBC</span></strong><small>Gestão da Escola Bíblica</small></div></div><p class="eyebrow gold-text">ACESSO RESTRITO</p><h1>Entrar no sistema</h1><p class="muted">Use seu e-mail e senha cadastrados pela administração.</p><label>E-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com"></label><label>Senha<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><button class="btn btn-gold" type="submit" id="loginButton">Entrar</button><p id="loginError" class="login-error" role="alert"></p></form><form id="resetPasswordForm" class="login-card hidden">
+  <h2>Redefinir senha</h2>
+
+  <label>Nova senha
+    <input id="newPassword" type="password" minlength="6" required placeholder="Digite sua nova senha">
+  </label>
+
+  <label>Confirmar nova senha
+    <input id="confirmPassword" type="password" minlength="6" required placeholder="Repita sua nova senha">
+  </label>
+
+  <button class="btn btn-gold" type="submit" id="resetPasswordButton">Salvar nova senha</button>
+
+  <p id="resetPasswordError" class="login-error" role="alert"></p>
+</form> </section>
    <button type="button" class="btn btn-outline" id="forgotPasswordBtn">Esqueci minha senha</button>
   <div class="app-shell hidden" id="appShell">
     <aside class="sidebar" id="sidebar">
