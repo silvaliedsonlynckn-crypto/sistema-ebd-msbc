@@ -373,14 +373,27 @@ function renderAll() {
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
   setLoginError("");
+
   const button = $("loginButton");
   button.disabled = true;
   button.textContent = "Entrando...";
-  const { error } = await supabase.auth.signInWithPassword({
-    email: $("loginEmail").value.trim(),
-    password: $("loginPassword").value
-  });
-  $("forgotPasswordBtn").addEventListener("click", async () => {
+
+  try {
+    const { error } = await supabase.auth.signInWithPassword({
+      email: $("loginEmail").value.trim(),
+      password: $("loginPassword").value
+    });
+
+    if (error) setLoginError("Não foi possível entrar. Confira seu e-mail e senha.");
+  } catch (error) {
+    setLoginError(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Entrar";
+  }
+});
+
+$("forgotPasswordBtn").addEventListener("click", async () => {
   const email = $("loginEmail").value.trim();
 
   if (!email) {
@@ -394,22 +407,22 @@ $("loginForm").addEventListener("submit", async event => {
   button.disabled = true;
   button.textContent = "Enviando...";
 
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin
-  });
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin
+    });
 
-  button.disabled = false;
-  button.textContent = "Esqueci minha senha";
-
-  if (error) {
+    if (error) {
+      setLoginError(error.message);
+    } else {
+      setLoginError("Enviamos um link para seu e-mail. Abra-o para cadastrar uma nova senha.");
+    }
+  } catch (error) {
     setLoginError(error.message);
-  } else {
-    setLoginError("Enviamos um link para seu e-mail. Abra-o para cadastrar uma nova senha.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Esqueci minha senha";
   }
-});
-  button.disabled = false;
-  button.textContent = "Entrar";
-  if (error) setLoginError(error.message);
 });
 $("resetPasswordForm").addEventListener("submit", async event => {
   event.preventDefault();
